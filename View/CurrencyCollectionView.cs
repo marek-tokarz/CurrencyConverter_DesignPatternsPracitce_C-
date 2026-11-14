@@ -24,7 +24,8 @@ namespace WinFormsApp1.View
         public void ApplyView()
         {
             ICurrency[] arr = this.currencyCollection.GetCurrencies();
-
+            fromBox.Items.Clear();
+            toBox.Items.Clear();
             for (int i = 0; i < arr.Length; i++)
             {
                 fromBox.Items.Add(arr[i]);

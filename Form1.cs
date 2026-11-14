@@ -1,3 +1,6 @@
+using WinFormsApp1.Model;
+using WinFormsApp1.View;
+
 namespace WinFormsApp1
 {
     public partial class Form1 : Form
@@ -5,6 +8,23 @@ namespace WinFormsApp1
         public Form1()
         {
             InitializeComponent();
+            this.collection = new CurrencyCollection();
+            this.collectionView = new CurrencyCollectionView(collection, comboBox1, comboBox2);
+
+            this.Load += Form1_Load;
+        }
+
+        ICurrencyCollection collection;
+        CurrencyCollectionView collectionView;
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            this.collectionView.ApplyView();
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
