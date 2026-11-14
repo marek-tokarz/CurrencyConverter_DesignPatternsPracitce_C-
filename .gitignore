@@ -1,0 +1,19 @@
+# Visual Studio – ustawienia lokalne
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Wyniki kompilacji
+[Bb]in/
+[Oo]bj/
+
+# Opcjonalnie: wyniki testów i publikacji
+[Tt]est[Rr]esult*/
+*.trx
+publish/
+
+# Opcjonalnie: lokalne pliki z sekretami
+.env
