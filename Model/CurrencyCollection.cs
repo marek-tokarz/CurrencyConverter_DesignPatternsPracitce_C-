@@ -13,6 +13,7 @@ namespace WinFormsApp1.Model
         public CurrencyCollection()
         {
             this.dict = new Dictionary<string, ICurrency>();
+            this.dict.Add("PLN", new Currency("PLN", "złoty polski", 1));
         }
 
         public void AddCurrency(ICurrency currency)
