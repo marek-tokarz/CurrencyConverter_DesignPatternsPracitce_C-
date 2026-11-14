@@ -18,5 +18,27 @@ namespace WinFormsApp1.Model
             this.Name = name;
             this.ExchangeRate = exchangeRate;
         }
+
+        public override bool Equals(object? obj)
+        {
+            return obj is Currency currency &&
+                   Code == currency.Code &&
+                   Name == currency.Name &&
+                   ExchangeRate == currency.ExchangeRate;
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Code, Name, ExchangeRate);
+        }
+
+        public override string ToString()
+        {
+            return this.Code + " " + this.Name + " " + this.ExchangeRate;
+        }
+
     }
+
+
+
 }
