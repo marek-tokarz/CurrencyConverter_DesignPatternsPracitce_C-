@@ -21,6 +21,11 @@ namespace WinFormsApp1.Model
             if (!dict.TryAdd(currency.Code, currency)) dict[currency.Code] = currency;
         }
 
+        public ICurrency[] GetCurrencies()
+        {
+            return dict.Values.ToArray();
+        }
+
         public ICurrency GetCurrencyByCode(ICurrency argument)
         {
             return dict[argument.Code];

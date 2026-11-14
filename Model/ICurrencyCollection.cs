@@ -11,5 +11,7 @@ namespace WinFormsApp1.Model
         public ICurrency GetCurrencyByCode(ICurrency argument);
 
         public void AddCurrency(ICurrency currency);
+
+        public ICurrency[] GetCurrencies();
     }
 }
