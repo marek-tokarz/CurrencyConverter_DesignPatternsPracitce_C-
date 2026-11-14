@@ -10,7 +10,7 @@ namespace WinFormsApp1.Model
     {
         public static double Exchange(ICurrency from, ICurrency to, double amount)
         {
-            throw new NotImplementedException();
+            return amount * from.ExchangeRate / to.ExchangeRate; 
         }
 
         public string Code { get; set; }
