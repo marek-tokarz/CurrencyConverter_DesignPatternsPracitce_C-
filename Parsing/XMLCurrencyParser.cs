@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using System.Windows.Forms;
 using WinFormsApp1.Model;
 
 namespace WinFormsApp1.Parsing
@@ -15,8 +16,8 @@ namespace WinFormsApp1.Parsing
             try
             {
                 XDocument doc = XDocument.Parse(dataString);
-                var pozycje = doc.Descendants("Pozycje");
-
+                var pozycje = doc.Descendants("pozycja");
+                
                 foreach(var pozycja in pozycje)
                 {
                     string name = pozycja.Elements("nazwa_waluty").First().Value;
