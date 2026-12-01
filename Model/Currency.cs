@@ -11,6 +11,7 @@ namespace WinFormsApp1.Model
         public string Code { get; set; }
         public string Name { get; set; }
         public double ExchangeRate { get; set; }
+        public double Factor { get; set; }
 
         public Currency(string code, string name, double exchangeRate)
         {

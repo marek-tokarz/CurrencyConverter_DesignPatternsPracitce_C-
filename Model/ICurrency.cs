@@ -17,5 +17,7 @@ namespace WinFormsApp1.Model
         public string Name { get; set; }
 
         public double ExchangeRate { get; set; }
+
+        public double Factor { get; set; }
     }
 }
