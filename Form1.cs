@@ -1,4 +1,6 @@
+using WinFormsApp1.DataAccess;
 using WinFormsApp1.Model;
+using WinFormsApp1.Parsing;
 using WinFormsApp1.View;
 
 namespace WinFormsApp1
@@ -17,8 +19,15 @@ namespace WinFormsApp1
         ICurrencyCollection collection;
         CurrencyCollectionView collectionView;
 
-        private void Form1_Load(object sender, EventArgs e)
+        private async void Form1_Load(object sender, EventArgs e)
         {
+            IRemoteRepository repo = new NBPRemoteRepository();
+
+            string content = await repo.GetData();
+            
+            ICurrencyParser parser = new XMLCurrencyParser();
+            parser.ParseCurrencies(content, this.collection);
+
             this.collectionView.ApplyView();
         }
 
