@@ -11,7 +11,7 @@ namespace WinFormsApp1
         {
             InitializeComponent();
             this.collection = new CurrencyCollection();
-            this.collectionView = new CurrencyCollectionView(collection, comboBox1, comboBox2);
+            this.collectionView = new CurrencyCollectionView(collection, comboBox1, comboBox2, textBox1, button1);
 
             this.Load += Form1_Load;
         }
