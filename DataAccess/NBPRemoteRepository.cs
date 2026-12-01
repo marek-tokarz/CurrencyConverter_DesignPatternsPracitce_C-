@@ -17,7 +17,9 @@ namespace WinFormsApp1.DataAccess
             try
             {
                 string responseBody = await httpClient.GetStringAsync(URL);
-            }catch (HttpRequestException ex)
+                return responseBody;
+            }
+            catch (HttpRequestException ex)
             {
                 // Exception handling
             }
