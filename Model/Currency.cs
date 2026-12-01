@@ -18,6 +18,7 @@ namespace WinFormsApp1.Model
             this.Code = code;
             this.Name = name;
             this.ExchangeRate = exchangeRate;
+            this.Factor = factor;
         }
 
         public override bool Equals(object? obj)
