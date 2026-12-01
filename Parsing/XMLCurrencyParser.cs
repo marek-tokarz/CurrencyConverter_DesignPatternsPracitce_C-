@@ -25,7 +25,7 @@ namespace WinFormsApp1.Parsing
                     double connversionFactor = Double.Parse(connversionFactor_str);
                     string exchangeRate_str = pozycja.Elements("kurs_sredni").First().Value;
                     double exchangeRate = Double.Parse(exchangeRate_str);
-                    destinationCollection.AddCurrency(new Currency(code, name, exchangeRate));
+                    destinationCollection.AddCurrency(new Currency(code, name, exchangeRate, connversionFactor));
                 }
 
             }
