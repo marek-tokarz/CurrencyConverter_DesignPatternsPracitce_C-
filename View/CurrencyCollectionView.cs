@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Security.Cryptography.Xml;
 using System.Text;
@@ -29,18 +30,47 @@ namespace WinFormsApp1.View
 
         public void ApplyButtonCommand(object sender, EventArgs e)
         {
-            string ammount = this.amountBox.Text;
-            double ammountD = Convert.ToDouble(ammount);
-            ICurrency? currencyFrom = (ICurrency?)fromBox.SelectedItem;
-            ICurrency? currencyTo = (ICurrency?)toBox.SelectedItem;
+            string amountText = this.amountBox.Text.Trim();
 
-            if (currencyFrom == null || currencyTo == null) 
+            // Akceptuj przecinek jako separator dziesiętny, ale nie kropkę.
+            if (amountText.Contains('.') ||
+                !double.TryParse(
+                    amountText,
+                    NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
+                    CultureInfo.GetCultureInfo("pl-PL"),
+                    out double amount) ||
+                double.IsNaN(amount) ||
+                double.IsInfinity(amount) ||
+                amount <= 0)
             {
+                MessageBox.Show(
+                    "Wpisz poprawną kwotę większą od zera, np. 100 lub 100,1.",
+                    "Nieprawidłowa kwota",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                this.amountBox.Focus();
+                this.amountBox.SelectAll();
                 return;
             }
 
-            MessageBox.Show(ammount + " " + currencyFrom.Code + " = " + ICurrency.Exchange(currencyFrom, currencyTo, ammountD) + " " + currencyTo.Code);
+            ICurrency? currencyFrom = (ICurrency?)fromBox.SelectedItem;
+            ICurrency? currencyTo = (ICurrency?)toBox.SelectedItem;
 
+            if (currencyFrom == null || currencyTo == null)
+            {
+                MessageBox.Show(
+                    "Wybierz walutę źródłową i docelową.",
+                    "Brak wybranej waluty",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            double result = ICurrency.Exchange(currencyFrom, currencyTo, amount);
+
+            MessageBox.Show(
+                $"{amount} {currencyFrom.Code} = {result} {currencyTo.Code}");
         }
 
         public void ApplyView()
