@@ -13,17 +13,29 @@ namespace WinFormsApp1.DataAccess
 
         public async Task <string> GetData()
         {
-            HttpClient httpClient = new HttpClient();
+            using var httpClient = new HttpClient();
+
             try
             {
-                string responseBody = await httpClient.GetStringAsync(URL);
-                return responseBody;
+                byte[] bytes = await httpClient.GetByteArrayAsync(URL);
+
+                // Usuń BOM UTF-8, jeśli plik go zawiera.
+                int offset = bytes.Length >= 3 &&
+                             bytes[0] == 0xEF &&
+                             bytes[1] == 0xBB &&
+                             bytes[2] == 0xBF
+                    ? 3
+                    : 0;
+
+                // Kodowanie używane przez wiele plików XML NBP.
+                Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+                return Encoding.GetEncoding(1250).GetString(bytes, offset, bytes.Length - offset);
             }
             catch (HttpRequestException ex)
             {
-                // Exception handling
+                // Na czas testów nie ukrywaj błędu:
+                throw new InvalidOperationException("Nie udało się pobrać danych NBP.", ex);
             }
-            return string.Empty;
         }
     }
 }
