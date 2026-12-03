@@ -1,10 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml.Linq;
-using System.Windows.Forms;
 using WinFormsApp1.Model;
 
 namespace WinFormsApp1.Parsing
@@ -13,26 +10,26 @@ namespace WinFormsApp1.Parsing
     {
         public void ParseCurrencies(string dataString, ICurrencyCollection destinationCollection)
         {
-            try
-            {
-                XDocument doc = XDocument.Parse(dataString);
-                var pozycje = doc.Descendants("pozycja");
-                
-                foreach(var pozycja in pozycje)
-                {
-                    string name = pozycja.Elements("nazwa_waluty").First().Value;
-                    string code = pozycja.Elements("kod_waluty").First().Value;
-                    string connversionFactor_str = pozycja.Elements("przelicznik").First().Value;
-                    double connversionFactor = Double.Parse(connversionFactor_str);
-                    string exchangeRate_str = pozycja.Elements("kurs_sredni").First().Value;
-                    double exchangeRate = Double.Parse(exchangeRate_str);
-                    destinationCollection.AddCurrency(new Currency(code, name, exchangeRate, connversionFactor));
-                }
+            XDocument doc = XDocument.Parse(dataString);
 
-            }
-            catch (Exception ex)
+            foreach (var pozycja in doc.Descendants("pozycja"))
             {
-                // Exception handling
+                string name = (string)pozycja.Element("nazwa_waluty") ?? "";
+                string code = (string)pozycja.Element("kod_waluty") ?? "";
+
+                double factor = double.Parse(
+                    (string)pozycja.Element("przelicznik") ?? "1",
+                    CultureInfo.InvariantCulture);
+
+                string rateText = ((string)pozycja.Element("kurs_sredni") ?? "")
+                    .Replace(',', '.');
+
+                double exchangeRate = double.Parse(
+                    rateText,
+                    CultureInfo.InvariantCulture);
+
+                destinationCollection.AddCurrency(
+                    new Currency(code, name, exchangeRate, factor));
             }
         }
     }
